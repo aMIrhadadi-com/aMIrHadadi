@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="امیرحدادی - هکر و برنامه‌نویس پیشرو ایران">
+    <meta name="keywords" content="امیرحدادی, هکر, برنامه‌نویس, ایران, سایبرسیکوریتی">
+    <title>امیرحدادی | هکر و برنامه‌نویس ایران</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- فونت و متغیرهای رنگی نئون --- */
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap');
+
+        :root {
+            --bg-dark: #05070c;
+            --card-cyber: rgba(10, 15, 26, 0.75);
+            --neon-green: #00ffaa;
+            --neon-blue: #00f0ff;
+            --verified-blue: #0095f6;
+            --text-main: #f8fafc;
+            --text-dim: #64748b;
+            --border-glow: rgba(0, 255, 170, 0.12);
+            --smooth-transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.7;
+            background-image: 
+                radial-gradient(circle at 50% -10%, rgba(0, 240, 25ff, 0.07), transparent 45%),
+                radial-gradient(circle at 10% 80%, rgba(0, 255, 170, 0.03), transparent 35%);
+        }
+
+        .container {
+            width: 100%; max-width: 1200px;
+            margin: 0 auto; padding: 0 24px;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* --- تیک آبی رسمی و متحرک --- */
+        .verified-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: var(--verified-blue); border-radius: 50%;
+            vertical-align: middle; position: relative;
+        }
+        .nav-tick { width: 18px; height: 18px; padding: 3px; margin-right: 6px; box-shadow: 0 0 10px rgba(0, 149, 246, 0.5); }
+        .hero-tick { width: 28px; height: 28px; padding: 5px; margin-right: 12px; box-shadow: 0 0 15px rgba(0, 149, 246, 0.6); }
+        
+        .hero-tick::after {
+            content: ''; position: absolute; width: 100%; height: 100%;
+            border-radius: 50%; border: 1px solid var(--verified-blue);
+            animation: tickPulse 2s infinite;
+        }
+        @keyframes tickPulse {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+
+        /* --- هدر شیشه‌ای فوق سبک --- */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(5, 7, 12, 0.8); backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255,255,255,0.03);
+            padding: 15px 0;
+        }
+        .navbar-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo h1 { font-size: 1.4rem; font-weight: 900; display: flex; align-items: center; }
+        .logo h1 span { color: var(--neon-green); }
+        
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { color: var(--text-dim); font-size: 0.95rem; transition: var(--smooth-transition); }
+        .nav-links a:hover { color: var(--neon-green); text-shadow: 0 0 8px var(--neon-green); }
+
+        /* --- بخش هیرو و دکمه‌های انیمیشنی گاد --- */
+        .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 80px; }
+        .hero-content { display: flex; align-items: center; gap: 40px; width: 100%; }
+        .hero-text { flex: 1.2; }
+        .title-main { font-size: 3.6rem; font-weight: 900; margin-bottom: 15px; display: flex; align-items: center; }
+        .title-main span { color: var(--neon-blue); }
+        .subtitle { color: var(--neon-green); font-size: 1.15rem; font-weight: 700; margin-bottom: 25px; letter-spacing: 0.5px; }
+        .hero .description { color: var(--text-dim); font-size: 1.05rem; margin-bottom: 40px; max-width: 580px; }
+        
+        .cta-buttons { display: flex; gap: 20px; }
+        
+        /* دکمه اصلی متحرک نئونی */
+        .btn-cyber-primary {
+            position: relative; padding: 14px 32px; border-radius: 12px;
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-blue));
+            color: #000 !important; font-weight: 800; overflow: hidden; border: none;
+            box-shadow: 0 0 20px rgba(0, 255, 170, 0.25); cursor: pointer; transition: var(--smooth-transition);
+        }
+        .btn-cyber-primary::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            transition: 0.5s;
+        }
+        .btn-cyber-primary:hover::before { left: 100%; }
+        .btn-cyber-primary:hover { transform: translateY(-3px); box-shadow: 0 0 30px rgba(0, 240, 255, 0.5); }
+
+        /* دکمه فرعی اسکن شیشه‌ای */
+        .btn-cyber-secondary {
+            position: relative; padding: 14px 32px; border-radius: 12px;
+            background: rgba(255,255,255,0.01); color: #fff; font-weight: 700;
+            border: 1px solid rgba(0, 255, 170, 0.3); overflow: hidden; cursor: pointer; transition: var(--smooth-transition);
+        }
+        .btn-cyber-secondary::before {
+            content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0;
+            background: var(--neon-green); transform: translate(-50%, -50%);
+            border-radius: 50%; transition: width 0.5s, height 0.5s; z-index: -1;
+        }
+        .btn-cyber-secondary:hover::before { width: 300px; height: 300px; }
+        .btn-cyber-secondary:hover { color: #000; transform: translateY(-3px); box-shadow: 0 0 20px rgba(0, 255, 170, 0.3); }
+
+        /* آواتار متحرک سیال بدون کندی */
+        .hero-image { flex: 0.8; display: flex; justify-content: center; }
+        .avatar-frame {
+            width: 290px; height: 290px; border-radius: 30% 70% 70% 30% / 30% 45% 55% 70%;
+            background: linear-gradient(45deg, var(--neon-green), var(--neon-blue));
+            padding: 4px; animation: waveMorph 7s infinite alternate ease-in-out;
+            box-shadow: 0 0 35px rgba(0, 255, 170, 0.15);
+        }
+        .avatar-inside { width: 100%; height: 100%; background: #0b0d13; border-radius: inherit; display: flex; justify-content: center; align-items: center; }
+        .avatar-inside i { font-size: 4.5rem; color: var(--neon-green); text-shadow: 0 0 20px var(--neon-green); }
+
+        @keyframes waveMorph {
+            0% { border-radius: 30% 70% 70% 30% / 30% 45% 55% 70%; }
+            100% { border-radius: 65% 35% 40% 60% / 60% 35% 65% 40%; }
+        }
+
+        /* --- سکشن‌های مشترک --- */
+        .section-title { text-align: center; font-size: 2.1rem; font-weight: 900; margin-bottom: 55px; position: relative; }
+        .section-title::after {
+            content: ''; position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%);
+            width: 45px; height: 3px; background: var(--neon-green); box-shadow: 0 0 8px var(--neon-green);
+        }
+
+        .about, .skills, .platforms, .contact { padding: 85px 0; }
+        
+        .about-box { background: var(--card-cyber); border: 1px solid var(--border-glow); padding: 35px; border-radius: 18px; backdrop-filter: blur(8px); }
+        .about-box p { color: var(--text-dim); font-size: 1.05rem; margin-bottom: 18px; }
+        
+        .stats-grid { display: flex; justify-content: space-around; margin-top: 35px; gap: 20px; flex-wrap: wrap; }
+        .stat-item h3 { font-size: 2.3rem; font-weight: 900; color: var(--neon-blue); }
+
+        /* استایل کارت‌های نمایشی فوق العاده شیک */
+        .skills-grid, .platforms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .cyber-card {
+            background: var(--card-cyber); border: 1px solid rgba(255,255,255,0.01);
+            padding: 30px; border-radius: 16px; transition: var(--smooth-transition);
+        }
+        .cyber-card:hover {
+            transform: translateY(-6px); border-color: var(--border-glow);
+            box-shadow: 0 12px 30px rgba(0, 255, 170, 0.06);
+        }
+        .card-icon-style { font-size: 2.2rem; color: var(--neon-green); margin-bottom: 15px; }
+        .card-badge { background: rgba(0, 255, 170, 0.07); color: var(--neon-green); padding: 3px 12px; border-radius: 20px; font-size: 0.8rem; display: inline-block; margin-top: 15px; }
+
+        /* --- پنل دکمه‌های ارتباطی اختصاصی با آیکون و رنگ سازمانی شبکه‌ها --- */
+        .apps-communication-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 35px;
+        }
+        .app-link-card {
+            display: flex; align-items: center; gap: 15px; background: rgba(10, 15, 26, 0.4);
+            border: 1px solid rgba(255,255,255,0.03); padding: 15px 20px; border-radius: 14px;
+            transition: var(--smooth-transition);
+        }
+        .app-link-card .app-icon-wrapper {
+            width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; color: #fff; transition: var(--smooth-transition);
+        }
+        .app-link-card .app-details { display: flex; flex-direction: column; align-items: flex-start; }
+        .app-link-card .app-details span { font-size: 0.75rem; color: var(--text-dim); }
+        .app-link-card .app-details strong { font-size: 1.05rem; font-weight: 700; color: #fff; }
+
+        /* رنگ آمیزی و افکت های گاد پلتفرم‌ها */
+        .app-link-card.telegram .app-icon-wrapper { background: #0088cc; }
+        .app-link-card.telegram:hover { border-color: #0088cc; box-shadow: 0 0 20px rgba(0, 136, 204, 0.3); transform: translateY(-4px); }
+
+        .app-link-card.rubika .app-icon-wrapper { background: #9c27b0; }
+        .app-link-card.rubika:hover { border-color: #9c27b0; box-shadow: 0 0 20px rgba(156, 39, 176, 0.3); transform: translateY(-4px); }
+
+        .app-link-card.eitaa .app-icon-wrapper { background: #e67e22; }
+        .app-link-card.eitaa:hover { border-color: #e67e22; box-shadow: 0 0 20px rgba(230, 126, 34, 0.3); transform: translateY(-4px); }
+
+        .app-link-card.shad .app-icon-wrapper { background: #2ecc71; }
+        .app-link-card.shad:hover { border-color: #2ecc71; box-shadow: 0 0 20px rgba(46, 204, 113, 0.3); transform: translateY(-4px); }
+
+        .app-link-card.soroush .app-icon-wrapper { background: #2c3e50; }
+        .app-link-card.soroush:hover { border-color: #2c3e50; box-shadow: 0 0 20px rgba(44, 62, 80, 0.3); transform: translateY(-4px); }
+
+        .app-link-card.instagram .app-icon-wrapper { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
+        .app-link-card.instagram:hover { border-color: #dc2743; box-shadow: 0 0 20px rgba(220, 39, 67, 0.3); transform: translateY(-4px); }
+
+        /* --- فوتر --- */
+        .footer { text-align: center; padding: 35px 0; border-top: 1px solid rgba(255,255,255,0.01); color: var(--text-dim); font-size: 0.9rem; }
+
+        /* --- ریسپانسیو و برگر منو کاملاً هماهنگ --- */
+        .burger-menu { display: none; cursor: pointer; }
+        .burger-menu div { width: 22px; height: 2px; background: #fff; margin: 5px; transition: var(--smooth-transition); }
+
+        @media (max-width: 992px) {
+            .hero-content { flex-direction: column-reverse; text-align: center; gap: 35px; }
+            .title-main { font-size: 2.7rem; justify-content: center; }
+            .cta-buttons { justify-content: center; }
+            .hero .description { margin: 0 auto 30px auto; }
+        }
+        @media (max-width: 768px) {
+            .burger-menu { display: block; }
+            .nav-links {
+                position: fixed; left: -100%; top: 65px; width: 100%; height: calc(100vh - 65px);
+                background: var(--bg-dark); flex-direction: column; align-items: center; padding-top: 40px;
+                transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); gap: 30px;
+            }
+            .nav-links.active { left: 0; }
+            .burger-menu.toggle-lines .line1 { transform: rotate(-45deg) translate(-4px, 6px); }
+            .burger-menu.toggle-lines .line2 { opacity: 0; }
+            .burger-menu.toggle-lines .line3 { transform: rotate(45deg) translate(-4px, -6px); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <div class="logo">
+                <h1>امیر<span>حدادی</span><span class="verified-badge nav-tick" title="رسمی تایید شده"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span></h1>
+            </div>
+            <ul class="nav-links" id="menuLinks">
+                <li><a href="#home">خانه</a></li>
+                <li><a href="#about">درباره</a></li>
+                <li><a href="#skills">مهارت‌ها</a></li>
+                <li><a href="#platforms">پلتفرم‌ها</a></li>
+                <li><a href="#contact">تماس</a></li>
+            </ul>
+            <div class="burger-menu" id="toggleBtn">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1 class="title-main">امیر <span>حدادی</span><span class="verified-badge hero-tick" title="حساب رسمی تایید شده"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span></h1>
+                <p class="subtitle">هکر | برنامه‌نویس | متخصص سایبرسیکوریتی</p>
+                <p class="description">
+                    متخصص امنیت سایبری و برنامه‌نویسی با بیش از ۵-۶ سال تجربه تخصصی در حوزه هکینگ، تست نفوذ و توسعه نرم‌افزارهای پیشرفته امنیتی.
+                </p>
+                <div class="cta-buttons">
+                    <button class="btn-cyber-primary" onclick="document.getElementById('contact').scrollIntoView()">تماس بگیرید</button>
+                    <button class="btn-cyber-secondary" onclick="document.getElementById('about').scrollIntoView()">بیشتر بدانید</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="avatar-frame">
+                    <div class="avatar-inside">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">درباره من</h2>
+            <div class="about-box">
+                <p>من امیرحدادی هستم، یک هکر و برنامه‌نویس پیشرو ایرانی که طی سال‌های گذشته خود را به مطالعه امنیت سایبری و توسعه نرم‌افزارهای نوآورانه اختصاص داده‌ام.</p>
+                <p>با تجربه ۵-۶ ساله در این حوزه، من بیشتر وقت خود را به یادگیری تکنیک‌های پیشرفته و حل مسائل پیچیده صرف می‌کنم.</p>
+                <p>تخصص من شامل تجزیه و تحلیل آسیب‌پذیری‌ها، طراحی سیستم‌های ایمن، و توسعه ابزارهای قدرتمند برای جامعه امنیت سایبری است.</p>
+                <div class="stats-grid">
+                    <div class="stat-item"><h3>۶ سال</h3><p>تجربه تخصص</p></div>
+                    <div class="stat-item"><h3>۶+</h3><p>پلتفرم فعال</p></div>
+                    <div class="stat-item"><h3>۱۰۰+</h3><p>پروژه موفق</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">مهارت‌ها و تخصص‌ها</h2>
+            <div class="skills-grid">
+                <div class="cyber-card">
+                    <i class="fas fa-shield-alt card-icon-style"></i>
+                    <h3>سایبرسیکوریتی</h3>
+                    <p>تجزیه و تحلیل آسیب‌پذیری‌ها و نفوذ تست دسکتاپ و شبکه</p>
+                </div>
+                <div class="cyber-card">
+                    <i class="fas fa-code card-icon-style"></i>
+                    <h3>برنامه‌نویسی</h3>
+                    <p>Python، JavaScript، C++، Java و توسعه ابزارها</p>
+                </div>
+                <div class="cyber-card">
+                    <i class="fas fa-network-wired card-icon-style"></i>
+                    <h3>شبکه و سیستم</h3>
+                    <p>معماری وب، لایه شبکه و تنظیمات سیستم‌عامل‌ها</p>
+                </div>
+                <div class="cyber-card">
+                    <i class="fas fa-lock card-icon-style"></i>
+                    <h3>رمزنگاری</h3>
+                    <p>پیاده‌سازی پروتکل‌های امنیتی مدرن و رمزگذاری متقارن</p>
+                </div>
+                <div class="cyber-card">
+                    <i class="fas fa-tools card-icon-style"></i>
+                    <h3>توسعه ابزار</h3>
+                    <p>ایجاد اسکریپت‌های کاستومایز شده اختصاصی برای تست نفوذ</p>
+                </div>
+                <div class="cyber-card">
+                    <i class="fas fa-database card-icon-style"></i>
+                    <h3>پایگاه داده</h3>
+                    <p>مدیریت، کانفیگ ایمن و بهینه‌سازی دیتابیس‌های SQL و NoSQL</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="platforms" class="platforms">
+        <div class="container">
+            <h2 class="section-title">فعالیت در پلتفرم‌ها</h2>
+            <div class="platforms-grid">
+                <div class="cyber-card">
+                    <i class="fas fa-graduation-cap card-icon-style"></i>
+                    <h3>شاد</h3>
+                    <p>پلتفرم آموزشی کشور - کانال رسمی @aQa_Hadadi</p>
+                    <span class="card-badge">۶ سال فعالیت</span>
+                </div>
+                <div class="cyber-card">
+                    <i class="fas fa-gem card-icon-style"></i>
+                    <h3>روبیکا</h3>
+                    <p>تولید محتوا و آموزش برنامه‌نویسی و هکینگ تخصصی</p>
+                    <span class="card-badge">۵+ سال فعالیت</span>
+                </div>
+                <div class="cyber-card">
+                    <i class="fas fa-comment-dots card-icon-style"></i>
+                    <h3>سروش</h3>
+                    <p>اشتراک‌گذاری دانش و تجربیات تخصصی در پیج @My_Amo_aMir</p>
+                    <span class="card-badge">۵+ سال فعالیت</span>
+                </div>
+                <div class="cyber-card">
+                    <i class="fab fa-telegram-plane card-icon-style"></i>
+                    <h3>تلگرام</h3>
+                    <p>کانال‌های آموزشی و ارتباط مستقیم تخصصی با کاربرها</p>
+                    <span class="card-badge">۵+ سال فعالیت</span>
+                </div>
+                <div class="cyber-card">
+                    <i class="fas fa-paper-plane card-icon-style"></i>
+                    <h3>ایتا</h3>
+                    <p>پاسخ به سوالات و پروژه‌های امنیتی سایبری</p>
+                    <span class="card-badge">۵+ سال فعالیت</span>
+                </div>
+                <div class="cyber-card">
+                    <i class="fab fa-instagram card-icon-style"></i>
+                    <h3>اینستاگرام</h3>
+                    <p>پیج رسمی، اشتراک‌گذاری روزمرگی‌ها و پوینت‌های امنیتی روز</p>
+                    <span class="card-badge" style="background: rgba(0, 240, 255, 0.1); color: var(--neon-blue);">جدید</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">راه‌های ارتباطی</h2>
+            <div class="apps-communication-grid">
+                <a href="https://t.me/AQA_aMir_tomas" class="app-link-card telegram" target="_blank">
+                    <div class="app-icon-wrapper"><i class="fab fa-telegram-plane"></i></div>
+                    <div class="app-details"><span>ارتباط از طریق</span><strong>تلگرام</strong></div>
+                </a>
+                <a href="https://rubika.ir/page/aMir_Hadadi_ir" class="app-link-card rubika" target="_blank">
+                    <div class="app-icon-wrapper"><i class="fas fa-rocket"></i></div>
+                    <div class="app-details"><span>ارتباط از طریق</span><strong>روبیکا</strong></div>
+                </a>
+                <a href="https://eitaa.com/AQA_aMir_tomas" class="app-link-card eitaa" target="_blank">
+                    <div class="app-icon-wrapper"><i class="fas fa-fire"></i></div>
+                    <div class="app-details"><span>ارتباط از طریق</span><strong>ایتا</strong></div>
+                </a>
+                <a href="https://shad.ir/aQa_Hadadi" class="app-link-card shad" target="_blank">
+                    <div class="app-icon-wrapper"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="app-details"><span>ارتباط از طریق</span><strong>شاد</strong></div>
+                </a>
+                <a href="https://splus.ir/My_Amo_aMir" class="app-link-card soroush" target="_blank">
+                    <div class="app-icon-wrapper"><i class="fas fa-comment-alt"></i></div>
+                    <div class="app-details"><span>ارتباط از طریق</span><strong>سروش</strong></div>
+                </a>
+                <a href="https://instagram.com/amo_amir_111" class="app-link-card instagram" target="_blank">
+                    <div class="app-icon-wrapper"><i class="fab fa-instagram"></i></div>
+                    <div class="app-details"><span>ارتباط از طریق</span><strong>اینستاگرام</strong></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; ۱۴۰۵ امیرحدادی. تمامی حقوق محفوظ است.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleBtn = document.getElementById('toggleBtn');
+            const menuLinks = document.getElementById('menuLinks');
+            const allLinks = document.querySelectorAll('#menuLinks a');
+
+            // عملکرد منوی همبرگری موبایل
+            toggleBtn.addEventListener('click', () => {
+                menuLinks.classList.toggle('active');
+                toggleBtn.classList.toggle('toggle-lines');
+            });
+
+            // بستن خودکار منو پس از کلیک روی لینک‌ها
+            allLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (menuLinks.classList.contains('active')) {
+                        menuLinks.classList.remove('active');
+                        toggleBtn.classList.remove('toggle-lines');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
